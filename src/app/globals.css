@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-navy-950: #06103f;
+  --color-navy-900: #0b1b5c;
+  --color-royal-700: #0e2a9c;
+  --color-royal-600: #1d3fd6;
+  --color-royal-500: #2f5bf0;
+  --color-sky-300: #7fa2ff;
+  --color-ice-200: #bfd0ff;
+  --color-ice-100: #dce5ff;
+  --color-mist-50: #f4f7ff;
+  --color-mist-100: #e6ecff;
+  --color-mist-200: #d6dff7;
+  --color-mist-400: #9fb2e8;
+  --color-slate-ink: #3b4a7a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight);
+  --font-mono: var(--font-overpass-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-navy-950);
+  color: #ffffff;
+}
+
+/* Hide animated elements until GSAP has set their start state (avoids a flash). */
+[data-motion="pending"] [data-anim],
+[data-motion="pending"] [data-reveal] {
+  visibility: hidden;
+}
+
+/* Reduced motion: no pinning, so let the horizontal track scroll by hand instead. */
+[data-motion="static"] [data-hscroll] {
+  overflow-x: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
